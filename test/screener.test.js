@@ -26,6 +26,11 @@ test("normalizeChain and filterAndSort deduplicate tokens and apply chain/liquid
 
   const all = filterAndSort(rows, { sort: "vol" });
   assert.equal(all[0].symbol, "B");
+
+  const buyDominated = filterAndSort(rows, { minBuyRatio: 60 });
+  assert.equal(buyDominated.length, 1);
+  assert.equal(buyDominated[0].symbol, "A");
+  assert.equal(filterAndSort(rows, { minBuyRatio: 61 }).length, 0);
 });
 
 test("CLI --version, Markdown, CSV, and MCP work offline", async () => {
