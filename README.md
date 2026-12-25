@@ -1,24 +1,54 @@
-# Multi-Chain Token Screener & MCP Server (15+ Chains)
+<p align="center">
+  <img src="assets/hero.svg" alt="Multi-Chain Token Screener — 15+ DEX Chains + MCP" width="100%">
+</p>
 
-Zero-dependency, **zero-API-key** terminal DEX screener + **native MCP server** across **15+ blockchains**: **Ethereum, Base, BNB Smart Chain, Arbitrum, Optimism, Polygon, Avalanche, Solana, Sui, TON, Blast, Linea, Sonic, and Berachain**.
+<p align="center">
+  <a href="https://github.com/blixtrade/multichain-token-screener/stargazers"><img src="https://img.shields.io/github/stars/blixtrade/multichain-token-screener?style=for-the-badge&logo=github&color=a855f7&labelColor=0b101b" alt="GitHub stars"></a>
+  <a href="https://github.com/blixtrade/multichain-token-screener/actions/workflows/test.yml"><img src="https://img.shields.io/github/actions/workflow/status/blixtrade/multichain-token-screener/test.yml?style=for-the-badge&logo=githubactions&logoColor=white&label=CI&labelColor=0b101b" alt="CI"></a>
+  <img src="https://img.shields.io/badge/Dependencies-0-14f195?style=for-the-badge&logo=npm&logoColor=white&labelColor=0b101b" alt="0 Dependencies">
+  <img src="https://img.shields.io/badge/MCP-Ready-8b5cf6?style=for-the-badge&logo=anthropic&logoColor=white&labelColor=0b101b" alt="MCP Ready">
+  <img src="https://img.shields.io/badge/DEX%20Chains-15%2B-a855f7?style=for-the-badge&labelColor=0b101b" alt="15+ Chains">
+  <img src="https://img.shields.io/badge/Node-%E2%89%A522-5FA04E?style=for-the-badge&logo=node.js&logoColor=white&labelColor=0b101b" alt="Node 22+">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-38bdf8?style=for-the-badge&labelColor=0b101b" alt="MIT"></a>
+</p>
 
-[![GitHub stars](https://img.shields.io/github/stars/blixtrade/multichain-token-screener?style=flat&color=14f195)](https://github.com/blixtrade/multichain-token-screener/stargazers) ![Node 22+](https://img.shields.io/badge/node-%E2%89%A522-5FA04E?logo=node.js&logoColor=white) ![Dependencies: 0](https://img.shields.io/badge/dependencies-0-2ea44f) ![MCP Ready](https://img.shields.io/badge/MCP-ready-7c3aed) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE) [![CI](https://github.com/blixtrade/multichain-token-screener/actions/workflows/test.yml/badge.svg)](https://github.com/blixtrade/multichain-token-screener/actions/workflows/test.yml)
+<p align="center">
+  <b><a href="#-quick-start">⚡ Quick Start</a></b> ·
+  <b><a href="#-mcp-server">🤖 MCP Server</a></b> ·
+  <b><a href="#-programmatic-api">📦 API</a></b> ·
+  <b><a href="https://blixtrade.github.io">🌐 Live Web Scanner</a></b> ·
+  <b><a href="https://github.com/blixtrade">🛠️ All 45+ Tools</a></b>
+</p>
 
-## Quick start (CLI)
+<p align="center">
+  <img src="assets/demo.svg" alt="multichain-token-screener live terminal demo" width="880">
+</p>
+---
+
+## 🔎 Capabilities
+
+- **Cross-chain trending & boosted feed** across Ethereum, Base, BNB, Arbitrum, Optimism, Polygon, Avalanche, Solana, Sui, TON, Blast, Linea, Sonic & Berachain
+- **Rich filters & sorting:** `--chain`, `--min-liq`, `--min-vol`, `--min-mcap`, `--max-age-h`, `--sort vol|liq|mcap|change|txns`
+- **Cross-chain search & pool explorer:** `search <query>` and `token <address>`
+- **Formats:** colored terminal table, `--json`, `--csv`, `--md`, and native `--mcp` server
+
+---
+
+## ⚡ Quick Start
 
 ```bash
-# Trending / active DEX tokens across ALL chains
+# Trending DEX pairs across all 15+ chains
 npx -y github:blixtrade/multichain-token-screener trending --min-liq 25000 --sort vol
 
 # Filter to Base, BSC, Ethereum, Arbitrum, Solana, Sui, or TON
-npx -y github:blixtrade/multichain-token-screener trending --chain base --min-liq 10000
+npx -y github:blixtrade/multichain-token-screener trending --chain base --min-liq 10000 --md
 npx -y github:blixtrade/multichain-token-screener search PEPE --chain eth --limit 10
 npx -y github:blixtrade/multichain-token-screener token 0x0E09FaBB73Bd3Ade0a17ECC321fD13a19e81cE82
 ```
 
-Add `--json`, `--csv`, or `--md` for scripts, bots, and reports.
+---
 
-## Use as an MCP Server (Claude Desktop / Cursor / Claude Code)
+## 🤖 MCP Server
 
 ```json
 {
@@ -31,9 +61,11 @@ Add `--json`, `--csv`, or `--md` for scripts, bots, and reports.
 }
 ```
 
-Tools (3): `screen_trending`, `search_tokens`, `token_pairs`.
+Tools (3): `screen_trending` · `search_tokens` · `token_pairs`.
 
-## Programmatic API
+---
+
+## 📦 Programmatic API
 
 ```js
 import { getTrending, searchTokens, getTokenPairs } from "multichain-token-screener";
@@ -42,4 +74,6 @@ const hotBase = await getTrending({ chain: "base", minLiq: 25000, limit: 15 });
 const pools = await searchTokens("BRETT", { chain: "base" });
 ```
 
-Part of the free open-source **[Blix Trade](https://github.com/blixtrade)** multi-chain toolkit. MIT Licensed.
+## 🧪 Contributing & License
+
+Run offline tests with `npm test`. Part of **[Blix Trade](https://github.com/blixtrade)** · [SECURITY.md](SECURITY.md) · **MIT Licensed.**

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="252" viewBox="0 0 920 252">
+  <rect width="920" height="252" rx="14" fill="#0b101b" stroke="#24304d" stroke-width="1.4"/>
+  <rect width="920" height="40" rx="14" fill="#121a2d"/>
+  <rect y="26" width="920" height="14" fill="#121a2d"/>
+  <line x1="0" y1="40" x2="920" y2="40" stroke="#24304d" stroke-width="1"/>
+  <circle cx="24" cy="20" r="6" fill="#ff5f56"/>
+  <circle cx="44" cy="20" r="6" fill="#ffbd2e"/>
+  <circle cx="64" cy="20" r="6" fill="#27c93f"/>
+  <text x="460" y="24" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12.5" font-weight="600">multichain-token-screener — 15+ Chains Live DEX Feed</text>
+  <g font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="13.2">
+    <text x="26" y="70" fill="#14f195" font-weight="700">$ <tspan fill="#f8fafc" font-weight="500">npx -y github:blixtrade/multichain-token-screener trending --min-liq 10000 --limit 5</tspan></text>
+    <text x="26" y="98" fill="#94a3b8" font-weight="700" xml:space="preserve">CHAIN   TICKER  PRICE        24H      VOL 24H  LIQ     MCAP     DEX</text>
+    <text x="26" y="120" fill="#334155" font-weight="400" xml:space="preserve">------  ------  -----------  -------  -------  ------  -------  -----------</text>
+    <text x="26" y="142" fill="#14f195" font-weight="400" xml:space="preserve">solana  ZECT    $0.0002648   +456.0%  $1.37M   $49.7K  $262.9K  pumpswap</text>
+    <text x="26" y="164" fill="#14f195" font-weight="400" xml:space="preserve">solana  Ultron  $0.0001581   +549.0%  $646.3K  $27.9K  $158.2K  raydium</text>
+    <text x="26" y="186" fill="#fbbf24" font-weight="400" xml:space="preserve">bsc     PQA     $0.00005339  +95.5%   $538.6K  $18.7K  $53.4K   pancakeswap</text>
+    <text x="26" y="208" fill="#14f195" font-weight="400" xml:space="preserve">solana  KEKIUS  $0.0002282   +627.0%  $312.0K  $32.2K  $228.2K  raydium</text>
+  </g>
+</svg>
