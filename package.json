@@ -1,0 +1,17 @@
+{
+  "name": "multichain-token-screener",
+  "version": "1.0.0",
+  "description": "Zero-dependency, zero-API-key multi-chain DEX token screener & MCP server across 15+ chains (Ethereum, Base, BNB, Arbitrum, Optimism, Polygon, Avalanche, Solana, Sui, TON).",
+  "type": "module",
+  "bin": { "multichain-token-screener": "bin/dex-screen.js", "dex-screen": "bin/dex-screen.js" },
+  "scripts": { "start": "node bin/dex-screen.js", "mcp": "node bin/dex-screen.js --mcp", "test": "node --test" },
+  "engines": { "node": ">=22" },
+  "keywords": ["dexscreener", "token-screener", "multichain", "ethereum", "base", "bsc", "arbitrum", "solana", "sui", "ton", "mcp", "mcp-server", "defi", "cli"],
+  "homepage": "https://blixtrade.github.io/",
+  "repository": { "type": "git", "url": "git+https://github.com/blixtrade/multichain-token-screener.git" },
+  "license": "MIT",
+  "files": ["bin", "lib", "index.js", "index.d.ts"],
+  "main": "./index.js",
+  "exports": { "types": "./index.d.ts", "import": "./index.js" },
+  "types": "./index.d.ts"
+}
