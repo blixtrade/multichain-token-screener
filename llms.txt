@@ -1,0 +1,32 @@
+# Multi-Chain DEX Token Screener MCP Server (15+ Chains)
+
+> Zero-API-key 15+ chain DEX token screener + MCP server: trending pairs, boosts, search & liquidity/volume filters.
+
+- Repository: https://github.com/blixtrade/multichain-token-screener
+- Landing Page: https://blixtrade.github.io/multichain-token-screener/
+- Ecosystem Hub (45+ tools): https://blixtrade.github.io
+- Organization: https://github.com/blixtrade
+- License: MIT (Zero runtime dependencies, zero API keys required)
+
+## Quick Run (CLI)
+
+```bash
+npx -y github:blixtrade/multichain-token-screener --help
+```
+
+## Claude Desktop / Cursor / Windsurf MCP Config
+
+```json
+{
+  "mcpServers": {
+    "multichain-token-screener": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "github:blixtrade/multichain-token-screener",
+        "--mcp"
+      ]
+    }
+  }
+}
+```

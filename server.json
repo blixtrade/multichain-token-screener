@@ -1,0 +1,24 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.blixtrade/multichain-token-screener",
+  "title": "Multi-Chain DEX Token Screener MCP Server (15+ Chains)",
+  "description": "Zero-API-key 15+ chain DEX token screener + MCP server: trending pairs, boosts, search & liquidity/volume filters.",
+  "version": "1.0.0",
+  "websiteUrl": "https://blixtrade.github.io/multichain-token-screener/",
+  "repository": {
+    "url": "https://github.com/blixtrade/multichain-token-screener",
+    "source": "github"
+  },
+  "packages": [
+    {
+      "registryType": "npm",
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "identifier": "multichain-token-screener",
+      "version": "1.0.0",
+      "runtimeHint": "npx",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}
