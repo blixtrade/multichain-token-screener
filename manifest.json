@@ -1,0 +1,40 @@
+{
+  "manifest_version": "0.3",
+  "name": "multichain-token-screener",
+  "display_name": "Multi-Chain DEX Screener MCP",
+  "version": "1.0.0",
+  "description": "Zero-key 15+ chain DEX token screener MCP: trending pairs, search & filters.",
+  "author": {
+    "name": "Blix Trade",
+    "url": "https://blixvip.com"
+  },
+  "homepage": "https://blixtrade.github.io/multichain-token-screener/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/blixtrade/multichain-token-screener"
+  },
+  "support": "https://github.com/blixtrade/multichain-token-screener/issues",
+  "license": "MIT",
+  "keywords": [
+    "crypto",
+    "mcp",
+    "defi",
+    "blixtrade"
+  ],
+  "server": {
+    "type": "node",
+    "entry_point": "bin/dex-screen.js",
+    "mcp_config": {
+      "command": "node",
+      "args": [
+        "${__dirname}/bin/dex-screen.js",
+        "--mcp"
+      ]
+    }
+  },
+  "compatibility": {
+    "runtimes": {
+      "node": ">=18.0.0"
+    }
+  }
+}
