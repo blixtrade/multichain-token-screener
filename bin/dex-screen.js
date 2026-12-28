@@ -5,10 +5,12 @@ import { pathToFileURL } from "node:url";
 import { getTokenPairs, getTrending, searchTokens } from "../lib/screener.js";
 import { startMcpServer } from "../lib/mcp.js";
 
+const SORT_FIELDS = ["vol", "liq", "mcap", "change", "txns"];
+
 const HELP = `multichain-token-screener: zero-dependency 15-chain DEX screener & MCP server (zero API keys)
 
 Usage:
-  dex-screen trending [--chain base|bsc|eth|sol|arb|sui|ton] [--min-liq 10000] [--min-vol 50000] [--sort vol|liq|change|mcap|txns]
+  dex-screen trending [--chain base|bsc|eth|sol|arb|sui|ton] [--min-liq 10000] [--min-vol 50000] [--sort ${SORT_FIELDS.join("|")}]
   dex-screen search <query> [--chain <name>] [--limit 20]
   dex-screen token <address> [--chain <name>]
   dex-screen --mcp
@@ -20,8 +22,8 @@ Options:
   --min-mcap <usd>    Minimum market cap USD
   --min-buy-ratio <p> Minimum buy ratio % (0-100)
   --max-age-h <hrs>   Maximum pair age in hours
-  --sort <field>      vol | liq | mcap | change | txns (default vol)
-  --limit <n>         Max rows (default 20)
+  --sort <field>      ${SORT_FIELDS.join(" | ")} (default vol)
+  --limit <n>         Max rows (non-negative integer, default 20)
   --json / --csv / --md
   --mcp               Start zero-key MCP stdio server for Claude Desktop / Cursor
   --version, -v       Show version
@@ -44,6 +46,18 @@ function parseArgs(argv) {
     else { out[k] = next; i++; }
   }
   return out;
+}
+
+function numericFlag(args, name, fallback) {
+  const raw = args[name];
+  if (raw === undefined) return fallback;
+  const value = typeof raw === "string" && raw.trim() ? Number(raw) : NaN;
+  if (!Number.isFinite(value) || value < 0) {
+    throw new Error(`--${name} must be a finite non-negative number.`);
+  }
+  if (name === "limit" && !Number.isSafeInteger(value)) throw new Error("--limit must be a non-negative safe integer.");
+  if (name === "min-buy-ratio" && value > 100) throw new Error("--min-buy-ratio must be a number from 0 to 100.");
+  return value;
 }
 
 const usd = (n) => {
@@ -86,7 +100,7 @@ export function buildMcpTools(api = { getTrending, searchTokens, getTokenPairs }
           minVol: { type: "number" },
           minMcap: { type: "number" },
           minBuyRatio: { type: "number", description: "Minimum 24h buy ratio percentage (0-100)." },
-          sort: { type: "string", enum: ["vol", "liq", "mcap", "change", "txns"] },
+          sort: { type: "string", enum: [...SORT_FIELDS] },
           limit: { type: "number" },
         },
       },
@@ -123,15 +137,17 @@ export async function run(argv, { api = { getTrending, searchTokens, getTokenPai
   if (args.help) { log(HELP); exit(0); return []; }
 
   const cmd = (args._[0] || "trending").toLowerCase();
+  const sort = args.sort ?? "vol";
+  if (!SORT_FIELDS.includes(sort)) throw new Error(`--sort must be one of ${SORT_FIELDS.join(", ")}.`);
   const opts = {
     chain: args.chain,
-    minLiq: Number(args["min-liq"]) || 0,
-    minVol: Number(args["min-vol"]) || 0,
-    minMcap: Number(args["min-mcap"]) || 0,
-    minBuyRatio: args["min-buy-ratio"] != null ? Number(args["min-buy-ratio"]) : null,
+    minLiq: numericFlag(args, "min-liq", 0),
+    minVol: numericFlag(args, "min-vol", 0),
+    minMcap: numericFlag(args, "min-mcap", 0),
+    minBuyRatio: numericFlag(args, "min-buy-ratio", null),
     maxAgeHours: args["max-age-h"] != null ? Number(args["max-age-h"]) : null,
-    sort: args.sort || "vol",
-    limit: Number(args.limit) || 20,
+    sort,
+    limit: numericFlag(args, "limit", 20),
   };
 
   let rows;

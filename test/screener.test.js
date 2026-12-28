@@ -33,6 +33,45 @@ test("normalizeChain and filterAndSort deduplicate tokens and apply chain/liquid
   assert.equal(filterAndSort(rows, { minBuyRatio: 61 }).length, 0);
 });
 
+test("CLI rejects invalid filters before calling the API", async () => {
+  const unexpected = () => assert.fail("unexpected API call");
+  const api = { getTrending: unexpected, searchTokens: unexpected, getTokenPairs: unexpected };
+  const check = (argv, message) => assert.rejects(run(argv, { api }), message);
+
+  await check(["--sort", "price"], /--sort.*vol.*liq.*mcap.*change.*txns/);
+  await check(["--sort="], /--sort/);
+  for (const flag of ["--min-liq", "--min-vol", "--min-mcap", "--min-buy-ratio", "--limit"]) {
+    for (const value of ["-1", "NaN", "Infinity", "12x", " "]) {
+      await check(["trending", flag, value], new RegExp(flag));
+    }
+    await check([flag], new RegExp(flag));
+    await check([`${flag}=`], new RegExp(flag));
+  }
+  await check(["search", "ABC", "--min-buy-ratio=101"], /--min-buy-ratio.*100/);
+  await check(["token", "0x123", "--limit", "1.5"], /--limit.*integer/);
+  await check(["--limit=9007199254740992"], /--limit.*integer/);
+});
+
+test("CLI keeps defaults and forwards valid numeric filters and sort fields", async () => {
+  const api = { getTrending: async (opts) => [opts] };
+  const options = async (...args) => (await run(["--json", ...args], { api, log: () => {} }))[0];
+  const defaults = await options();
+  assert.equal(defaults.sort, "vol");
+  assert.equal(defaults.limit, 20);
+  assert.equal(defaults.minBuyRatio, null);
+  for (const sort of ["vol", "liq", "mcap", "change", "txns"]) {
+    assert.equal((await options("--sort", sort)).sort, sort);
+  }
+  const opts = await options("--min-liq=0", "--min-vol", "12.5", "--min-mcap", "42", "--min-buy-ratio=100", "--limit", "1");
+  assert.equal(opts.minLiq, 0);
+  assert.equal(opts.minVol, 12.5);
+  assert.equal(opts.minMcap, 42);
+  assert.equal(opts.minBuyRatio, 100);
+  assert.equal(opts.limit, 1);
+  assert.equal((await options("--min-buy-ratio", "0")).minBuyRatio, 0);
+  assert.equal((await options("--limit=0")).limit, 0);
+});
+
 test("CLI --version, Markdown, CSV, and MCP work offline", async () => {
   assert.match(execFileSync(process.execPath, [bin, "--version"], { encoding: "utf8" }).trim(), /^\d+\.\d+\.\d+$/);
   const sample = [normalizePair({ chainId: "ethereum", dexId: "uniswap", baseToken: { address: "0x1234567890123456789012345678901234567890", symbol: "PEPE", name: "Pepe" }, priceUsd: "0.00001", volume: { h24: 5000000 }, liquidity: { usd: 2000000 }, fdv: 400000000 })];
