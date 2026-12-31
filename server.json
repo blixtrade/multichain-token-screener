@@ -3,7 +3,7 @@
   "name": "io.github.blixtrade/multichain-token-screener",
   "title": "Multi-Chain DEX Token Screener MCP Server (15+ Chains)",
   "description": "Zero-key 15+ chain DEX token screener MCP: trending pairs, search & filters.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "websiteUrl": "https://blixtrade.github.io/multichain-token-screener/",
   "repository": {
     "url": "https://github.com/blixtrade/multichain-token-screener",
@@ -14,7 +14,7 @@
       "registryType": "npm",
       "registryBaseUrl": "https://registry.npmjs.org",
       "identifier": "multichain-token-screener",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "runtimeHint": "npx",
       "transport": {
         "type": "stdio"

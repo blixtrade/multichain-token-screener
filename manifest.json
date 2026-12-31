@@ -2,7 +2,7 @@
   "manifest_version": "0.3",
   "name": "multichain-token-screener",
   "display_name": "Multi-Chain DEX Screener MCP",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Zero-key 15+ chain DEX token screener MCP: trending pairs, search & filters.",
   "author": {
     "name": "Blix Trade",
