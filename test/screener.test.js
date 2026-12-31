@@ -31,6 +31,10 @@ test("normalizeChain and filterAndSort deduplicate tokens and apply chain/liquid
   assert.equal(buyDominated.length, 1);
   assert.equal(buyDominated[0].symbol, "A");
   assert.equal(filterAndSort(rows, { minBuyRatio: 61 }).length, 0);
+
+  assert.deepEqual(filterAndSort(rows, { minTxns: 100 }).map((r) => r.symbol), ["A"]);
+  assert.equal(filterAndSort(rows, { minTxns: 101 }).length, 0);
+  assert.equal(filterAndSort(rows, { minTxns: 0 }).length, 2);
 });
 
 test("CLI rejects invalid filters before calling the API", async () => {
@@ -40,7 +44,7 @@ test("CLI rejects invalid filters before calling the API", async () => {
 
   await check(["--sort", "price"], /--sort.*vol.*liq.*mcap.*change.*txns/);
   await check(["--sort="], /--sort/);
-  for (const flag of ["--min-liq", "--min-vol", "--min-mcap", "--min-buy-ratio", "--limit"]) {
+  for (const flag of ["--min-liq", "--min-vol", "--min-mcap", "--min-txns", "--min-buy-ratio", "--limit"]) {
     for (const value of ["-1", "NaN", "Infinity", "12x", " "]) {
       await check(["trending", flag, value], new RegExp(flag));
     }
@@ -58,14 +62,16 @@ test("CLI keeps defaults and forwards valid numeric filters and sort fields", as
   const defaults = await options();
   assert.equal(defaults.sort, "vol");
   assert.equal(defaults.limit, 20);
+  assert.equal(defaults.minTxns, 0);
   assert.equal(defaults.minBuyRatio, null);
   for (const sort of ["vol", "liq", "mcap", "change", "txns"]) {
     assert.equal((await options("--sort", sort)).sort, sort);
   }
-  const opts = await options("--min-liq=0", "--min-vol", "12.5", "--min-mcap", "42", "--min-buy-ratio=100", "--limit", "1");
+  const opts = await options("--min-liq=0", "--min-vol", "12.5", "--min-mcap", "42", "--min-txns", "10", "--min-buy-ratio=100", "--limit", "1");
   assert.equal(opts.minLiq, 0);
   assert.equal(opts.minVol, 12.5);
   assert.equal(opts.minMcap, 42);
+  assert.equal(opts.minTxns, 10);
   assert.equal(opts.minBuyRatio, 100);
   assert.equal(opts.limit, 1);
   assert.equal((await options("--min-buy-ratio", "0")).minBuyRatio, 0);
