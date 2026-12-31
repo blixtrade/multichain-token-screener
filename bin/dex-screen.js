@@ -20,6 +20,7 @@ Options:
   --min-liq <usd>     Minimum liquidity USD
   --min-vol <usd>     Minimum 24h volume USD
   --min-mcap <usd>    Minimum market cap USD
+  --min-txns <n>      Minimum 24h transactions (buys + sells)
   --min-buy-ratio <p> Minimum buy ratio % (0-100)
   --max-age-h <hrs>   Maximum pair age in hours
   --sort <field>      ${SORT_FIELDS.join(" | ")} (default vol)
@@ -99,6 +100,7 @@ export function buildMcpTools(api = { getTrending, searchTokens, getTokenPairs }
           minLiq: { type: "number" },
           minVol: { type: "number" },
           minMcap: { type: "number" },
+          minTxns: { type: "number", description: "Minimum 24h transactions (buys + sells)." },
           minBuyRatio: { type: "number", description: "Minimum 24h buy ratio percentage (0-100)." },
           sort: { type: "string", enum: [...SORT_FIELDS] },
           limit: { type: "number" },
@@ -144,6 +146,7 @@ export async function run(argv, { api = { getTrending, searchTokens, getTokenPai
     minLiq: numericFlag(args, "min-liq", 0),
     minVol: numericFlag(args, "min-vol", 0),
     minMcap: numericFlag(args, "min-mcap", 0),
+    minTxns: numericFlag(args, "min-txns", 0),
     minBuyRatio: numericFlag(args, "min-buy-ratio", null),
     maxAgeHours: args["max-age-h"] != null ? Number(args["max-age-h"]) : null,
     sort,

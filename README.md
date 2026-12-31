@@ -37,7 +37,7 @@
 ## 🔎 Capabilities
 
 - **Cross-chain trending & boosted feed** across Ethereum, Base, BNB, Arbitrum, Optimism, Polygon, Avalanche, Solana, Sui, TON, Blast, Linea, Sonic & Berachain
-- **Rich filters & sorting:** `--chain`, `--min-liq`, `--min-vol`, `--min-mcap`, `--max-age-h`, `--sort vol|liq|mcap|change|txns`
+- **Rich filters & sorting:** `--chain`, `--min-liq`, `--min-vol`, `--min-mcap`, `--min-txns`, `--max-age-h`, `--sort vol|liq|mcap|change|txns`
 - **Cross-chain search & pool explorer:** `search <query>` and `token <address>`
 - **Formats:** colored terminal table, `--json`, `--csv`, `--md`, and native `--mcp` server
 
